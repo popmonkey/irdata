@@ -10,7 +10,17 @@ on:
 
 jobs:
   test:
+    name: Test (${{ matrix.name }})
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - name: minimum (go.mod)
+            go-version-file: go.mod
+            check-latest: false
+          - name: latest (stable)
+            go-version: stable
+            check-latest: true
     steps:
       - name: Checkout code
         uses: actions/checkout@v6
@@ -18,7 +28,9 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version-file: 'go.mod'
+          go-version: ${{ matrix.go-version }}
+          go-version-file: ${{ matrix.go-version-file }}
+          check-latest: ${{ matrix.check-latest }}
           
       - name: Run Tests
         run: chmod 0400 testdata/test.key && 

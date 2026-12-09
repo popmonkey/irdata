@@ -18,7 +18,8 @@ jobs:
       - name: Setup Go
         uses: actions/setup-go@v6
         with:
-          go-version-file: 'go.mod'
+          go-version: stable
+          check-latest: true
 
       - name: Ensure build directory exists
         run: mkdir -p build
